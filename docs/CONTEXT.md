@@ -25,8 +25,17 @@ A personal nutrition tracking app using agentic workflows to identify dishes via
 - **Isolation**: Environment-based directory structure (`/infrastructure/environments/{env}`).
 - **State**: Remote GCS backend with versioning enabled.
 - **Identity**: Service Accounts managed per environment to prevent cross-env permission leakage.
-- **Environment**: Agents use a specific "Agentic Developer" Service Account with least-privilege access to Vertex AI and GCS.
+- **Security**: Strict Least Privilege. roles/editor is prohibited.
+- **Roles**: Targeted access for Vertex AI, Cloud Run, GCS, and Firestore.
+- **Environment**: Dev environment initialized with GCS backend.
+- **Authentication**: WIF (Workload Identity Federation) via local impersonation.
+- **Project ID**: varun-hobby-project-dev
+
 
 ## Progress Log
 - [2026-05-05] Initialized project structure and Architect agent.
 - [2026-05-05] Defined Vision-to-Nutrient threshold logic and IAM strategy.
+- [2026-05-05] Initialized environment-isolated Terraform structure.
+- [2026-05-05] Configured WIF for local dev impersonation to replace JSON keys.
+- [2026-05-05] Created GCS state bucket and initialized 'dev' environment.
+- [2026-05-05] Successfully implemented Keyless Authentication via SA Impersonation.
